@@ -13,6 +13,11 @@ ipinfo.lookupIp("1.1.1.1").then((response) => {
     console.log(response);
 });
 
-ipinfo.lookupASN("AS123").then((response) => {
-    console.log(response);
-});
+// ASN lookups require a token. Dependabot-triggered CI runs don't get one.
+if (token) {
+    ipinfo.lookupASN("AS123").then((response) => {
+        console.log(response);
+    });
+} else {
+    console.log("IPINFO_TOKEN not set, skipping lookupASN");
+}
